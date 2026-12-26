@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aylana — qurilish va development</title>
+<meta name="claude:search" content="A scroll-story website for a construction and development company in Osh: towers rise floor by floor inside a drone photo behind the giant company name, then a dump truck tips a load of bricks that fly up and stack into the words of the next headline. Warm sand background with soft leaf shadows, an extra-wide heavy grotesk, projects, a four-step process and contacts, in Uzbek and Russian. Similar to a premium construction-firm landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sand:#f1ebe0;--sand2:#e7dfd1;--ink:#151412;--mute:#6f6a61;--brick:#b0532d;--line:#d4cbbb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:125%;font-weight:900;line-height:.92;margin:0;letter-spacing:-.01em;text-transform:uppercase}
+h2{font-size:clamp(40px,6.6vw,104px)}
+.w{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.k{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mute);margin-bottom:22px}
+.k::before{content:"";width:28px;height:1px;background:currentColor}
+img{display:block;max-width:100%}
+html{scroll-behavior:smooth}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(20px,4vw,56px);color:#fff;mix-blend-mode:difference;pointer-events:none}
+.nav>*{pointer-events:auto}
+.logo{font:900 20px Archivo,sans-serif;font-stretch:125%;color:inherit;text-decoration:none;text-transform:uppercase;letter-spacing:-.01em}
+.nl{display:flex;gap:28px;align-items:center;font-size:14px}
+.nl a{color:inherit;text-decoration:none}
+.nl button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;min-height:44px;padding:0;opacity:.5}
+.nl button.on{opacity:1}
+@media(max-width:700px){.nl a{display:none}}
+</style>
+<div class="nav"><a class="logo" href="#top">Aylana</a><div class="nl"><a href="#build" data-t="n1">Nima quramiz</a><a href="#process" data-t="n2">Jarayon</a><a href="#projects" data-t="n3">Loyihalar</a><a href="#contact" data-t="n4">Aloqa</a><span><button id="l-uz" class="on">UZ</button> / <button id="l-ru">RU</button></span></div></div>
+
+<style>
+.hero{position:relative;height:620vh;background:#1b1a18}
+.hs{position:sticky;top:0;height:100svh;overflow:hidden;background:#cfc3ad}
+#cam,#hc,#fac{position:absolute;inset:0;width:100%;height:100%}
+#cam{transform-origin:55% 60%;will-change:transform}
+#fac{object-fit:cover;opacity:0}
+.hsh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#0d0c0b99,transparent 38%)}
+.hb{position:absolute;left:0;right:0;bottom:0;z-index:2;color:#fff;padding-bottom:clamp(26px,5vh,52px)}
+.hb .w{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.hb p{max-width:36ch;margin:0;font-size:16px;color:#ffffffd9;transition:opacity .5s}
+.hb .st{text-align:right;font-size:13px;color:#ffffffb0}
+.hb .st b{display:block;font:900 44px/1 Archivo,sans-serif;font-stretch:125%;color:#fff;margin-bottom:6px}
+.hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;color:#fff;font-size:13px;opacity:.8;transition:opacity .4s}
+@media(max-width:700px){.hb .st{text-align:left}}
+</style>
+<header class="hero" id="top">
+  <div class="hs">
+    <div id="cam"><canvas id="hc" aria-label="Kompaniya nomi ortida minoralar ko'tariladi"></canvas></div>
+    <img id="fac" src="img/facade.jpg" alt="Tayyor fasad">
+    <div class="hsh"></div>
+    <div class="hb"><div class="w"><p id="hp"></p><div class="st"><b id="hfl">00</b><span data-t="h3">qavat ko'tarildi</span></div></div></div>
+  </div>
+</header>
+
+<style>
+.intro{position:relative;padding:clamp(110px,14vw,200px) 0;overflow:hidden}
+.leaves{position:absolute;inset:-10% -5%;pointer-events:none;opacity:.16;filter:blur(7px);mix-blend-mode:multiply;transform-origin:85% 0;animation:sway 9s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(2.2deg) translateX(-14px)}}
+.intro .g{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:end}
+.intro p{margin:0;color:var(--mute);max-width:40ch;font-size:17px}
+.nums{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:clamp(70px,9vw,130px)}
+.nums div{padding:24px 16px 0 0}
+.nums b{display:block;font:900 clamp(36px,4.4vw,64px)/1 Archivo,sans-serif;font-stretch:125%}
+.nums span{display:block;margin-top:10px;color:var(--mute);font-size:14px}
+@media(max-width:820px){.intro .g{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}}
+</style>
+<section class="intro">
+  <svg class="leaves" id="leaves" viewBox="0 0 1400 900" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"></svg>
+  <div class="w">
+    <div class="g"><div><span class="k" data-t="i0">Biz haqimizda</span><h2 data-t="i1">Qurilish va development</h2></div><p data-t="i2">Poydevordan kalitgacha: loyiha, qurilish va sotuv — bitta jamoa qo'lida. 2014-yildan beri Osh va Jalol-Obodda uylar quramiz.</p></div>
+    <div class="nums">
+      <div><b>12</b><span data-t="s1">yil bozorda</span></div>
+      <div><b>38</b><span data-t="s2">topshirilgan uy</span></div>
+      <div><b>4 100</b><span data-t="s3">oilaga kalit</span></div>
+      <div><b>0</b><span data-t="s4">kechiktirilgan muddat</span></div>
+    </div>
+    <p style="margin-top:22px;font-size:13px;color:var(--mute)" data-t="demo">Demo sayt · kompaniya va raqamlar namunaviy</p>
+  </div>
+</section>
+
+<style>
+.build{position:relative;height:480vh;background:var(--sand2)}
+.bs{position:sticky;top:0;height:100svh;overflow:hidden}
+#bc{position:absolute;inset:0;width:100%;height:100%}
+.bk{position:absolute;left:clamp(20px,4vw,56px);top:clamp(80px,12vh,120px);z-index:2}
+.bcap{position:absolute;right:clamp(20px,4vw,56px);top:clamp(80px,12vh,120px);z-index:2;max-width:30ch;color:var(--mute);font-size:15px;text-align:right;transition:opacity .6s}
+@media(max-width:700px){.bcap{display:none}}
+</style>
+<section class="build" id="build">
+  <div class="bs">
+    <canvas id="bc" aria-label="Samosval g'isht to'kadi va g'ishtlar so'zlarni teradi"></canvas>
+    <span class="k bk" data-t="b0">Xizmatlar</span>
+    <p class="bcap" id="bcap" data-t="b1">Har bir g'isht — o'z joyida. Pastga aylantiring.</p>
+  </div>
+</section>
+
+<style>
+.srv{padding:clamp(90px,11vw,160px) 0;background:var(--sand2)}
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.6vw,36px)}
+.sg article{border-top:1px solid var(--ink);padding-top:22px}
+.sg h3{font-size:clamp(24px,2.4vw,34px);margin:14px 0 12px}
+.sg p{margin:0;color:var(--mute);font-size:15px}
+.sg i{font-style:normal;font-size:13px;color:var(--brick);font-weight:500}
+@media(max-width:820px){.sg{grid-template-columns:1fr}}
+</style>
+<section class="srv" style="padding-top:0"><div class="w sg">
+  <article><i>01</i><h3 data-t="v1">Turar-joy</h3><p data-t="v2">Monolit karkasli 9–16 qavatli uylar, yer osti parkingi va mashinasiz hovli bilan.</p></article>
+  <article><i>02</i><h3 data-t="v3">Tijorat</h3><p data-t="v4">Ofis markazlari, savdo galereyalari va birinchi qavat do'konlari.</p></article>
+  <article><i>03</i><h3 data-t="v5">Rekonstruksiya</h3><p data-t="v6">Eski binolarni kuchaytirish, fasadlarni yangilash va seysmik mustahkamlash.</p></article>
+</div></section>
+
+<style>
+.proj{background:#1b1a18;color:#fff;padding:clamp(100px,12vw,170px) 0}
+.proj .k{color:#a39d92}
+.pg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:60px}
+.pg article{position:relative;overflow:hidden}
+.pg img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.pg article:hover img{transform:scale(1.04)}
+.pg .t{position:absolute;left:0;right:0;bottom:0;padding:22px;background:linear-gradient(0deg,#000a,transparent);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.pg h3{font-size:clamp(22px,2.2vw,32px)}
+.pg span{font-size:13px;color:#ffffffc0;white-space:nowrap}
+.p1{grid-column:span 7;aspect-ratio:4/3}.p2{grid-column:span 5;aspect-ratio:4/5}.p3{grid-column:span 5;aspect-ratio:4/5}.p4{grid-column:span 7;aspect-ratio:4/3}
+@media(max-width:820px){.pg article{grid-column:span 12!important;aspect-ratio:4/3!important}}
+</style>
+<section class="proj" id="projects"><div class="w">
+  <span class="k" data-t="p0">Loyihalar</span><h2 data-t="p1">Biz qurgan uylar</h2>
+  <div class="pg">
+    <article class="p1"><img src="img/yard.jpg" alt="" loading="lazy"><div class="t"><h3>Yashil Hovli</h3><span data-t="pa">Osh · 2027</span></div></article>
+    <article class="p2"><img src="img/entrance.jpg" alt="" loading="lazy"><div class="t"><h3>Oq Terak</h3><span data-t="pb">Osh · 2024</span></div></article>
+    <article class="p3"><img src="img/lobby.jpg" alt="" loading="lazy"><div class="t"><h3>Bog' Shamoli</h3><span data-t="pc">Jalol-Obod · 2023</span></div></article>
+    <article class="p4"><img src="img/night.jpg" alt="" loading="lazy"><div class="t"><h3>Navro'z Plaza</h3><span data-t="pd">Osh · 2022</span></div></article>
+  </div>
+</div></section>
+
+<style>
+.proc{padding:clamp(100px,12vw,170px) 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:60px;border-top:1px solid var(--ink)}
+.steps div{padding:26px 20px 0 0}
+.steps b{display:block;font:900 64px/1 Archivo,sans-serif;font-stretch:125%;color:var(--brick)}
+.steps h3{font-size:22px;margin:18px 0 10px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}}
+</style>
+<section class="proc" id="process"><div class="w">
+  <span class="k" data-t="r0">Jarayon</span><h2 data-t="r1">To'rt qadamda</h2>
+  <div class="steps">
+    <div><b>1</b><h3 data-t="r2">Loyiha</h3><p data-t="r3">Yer uchastkasi tahlili, arxitektura va hisob-kitob.</p></div>
+    <div><b>2</b><h3 data-t="r4">Ruxsatnoma</h3><p data-t="r5">Barcha hujjatlar va ekspertizadan o'tish.</p></div>
+    <div><b>3</b><h3 data-t="r6">Qurilish</h3><p data-t="r7">Har oy foto-hisobot va texnik nazorat.</p></div>
+    <div><b>4</b><h3 data-t="r8">Topshirish</h3><p data-t="r9">Kalit, kafolat va xizmat ko'rsatish.</p></div>
+  </div>
+</div></section>
+
+<style>
+.ct{background:var(--brick);color:#fff;padding:clamp(100px,12vw,170px) 0}
+.ct .k{color:#ffffffb0}
+.ct .g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:end}
+form{display:grid;gap:22px}
+form label{display:grid;gap:4px;font-size:13px;color:#ffffffb0}
+form input{min-height:52px;border:0;border-bottom:1px solid #ffffff80;background:none;color:#fff;font:18px Inter;padding:0;border-radius:0}
+form input:focus{outline:0;border-color:#fff}
+.send{justify-self:start;min-height:52px;padding:0 30px;border:0;background:#fff;color:var(--ink);font:600 15px Inter;cursor:pointer}
+.ok{display:none;font-size:15px}
+footer{background:#1b1a18;color:#8d877c;font-size:13px;padding:34px 0}
+footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+footer b{font:900 20px Archivo,sans-serif;font-stretch:125%;color:#fff;text-transform:uppercase}
+@media(max-width:820px){.ct .g{grid-template-columns:1fr}}
+</style>
+<section class="ct" id="contact"><div class="w g">
+  <div><span class="k" data-t="c0">Aloqa</span><h2 data-t="c1">Keling, birga quramiz</h2><p style="margin:26px 0 0;max-width:40ch;color:#ffffffd0" data-t="c2">Osh, Navoiy ko'chasi, 48 · +996 555 00 00 00 · 9:00–19:00</p></div>
+  <form id="lf" novalidate>
+    <label><span data-t="c3">Ismingiz</span><input id="fn" autocomplete="name"></label>
+    <label><span data-t="c4">Telefon</span><input id="fph" type="tel" placeholder="+996" autocomplete="tel"></label>
+    <button class="send" type="submit" data-t="c5">Qo'ng'iroq buyurtma qilish</button>
+    <div class="ok" id="ok" data-t="c6">Rahmat! Bu demo forma — haqiqiy saytda ariza Telegram'ga tushadi.</div>
+  </form>
+</div></section>
+<footer><div class="w"><b>Aylana</b><span>© 2026</span><span data-t="demo">Demo sayt · kompaniya va raqamlar namunaviy</span></div></footer>
+
+<script>
+{
+const T={
+uz:{n1:"Nima quramiz",n2:"Jarayon",n3:"Loyihalar",n4:"Aloqa",h3:"qavat ko'tarildi",
+hp:["Osh va Jalol-Obodda biznes-klass uylar quramiz. Pastga aylantiring.","Kotlovan, poydevor, monolit karkas — qavatma-qavat.","Uch minora, 16 qavat. Muddatidan oldin.","Har bir fasad — tabiiy tosh va qo'lda tekshirilgan choklar."],
+i0:"Biz haqimizda",i1:"Qurilish va development",i2:"Poydevordan kalitgacha: loyiha, qurilish va sotuv — bitta jamoa qo'lida. 2014-yildan beri Osh va Jalol-Obodda uylar quramiz.",s1:"yil bozorda",s2:"topshirilgan uy",s3:"oilaga kalit",s4:"kechiktirilgan muddat",demo:"Demo sayt · kompaniya va raqamlar namunaviy",
+b0:"Xizmatlar",b1:"Har bir g'isht — o'z joyida. Pastga aylantiring.",words:["NIMA","QURAMIZ"],
+v1:"Turar-joy",v2:"Monolit karkasli 9–16 qavatli uylar, yer osti parkingi va mashinasiz hovli bilan.",v3:"Tijorat",v4:"Ofis markazlari, savdo galereyalari va birinchi qavat do'konlari.",v5:"Rekonstruksiya",v6:"Eski binolarni kuchaytirish, fasadlarni yangilash va seysmik mustahkamlash.",
+p0:"Loyihalar",p1:"Biz qurgan uylar",pa:"Osh · 2027",pb:"Osh · 2024",pc:"Jalol-Obod · 2023",pd:"Osh · 2022",
+r0:"Jarayon",r1:"To'rt qadamda",r2:"Loyiha",r3:"Yer uchastkasi tahlili, arxitektura va hisob-kitob.",r4:"Ruxsatnoma",r5:"Barcha hujjatlar va ekspertizadan o'tish.",r6:"Qurilish",r7:"Har oy foto-hisobot va texnik nazorat.",r8:"Topshirish",r9:"Kalit, kafolat va xizmat ko'rsatish.",
+c0:"Aloqa",c1:"Keling, birga quramiz",c2:"Osh, Navoiy ko'chasi, 48 · +996 555 00 00 00 · 9:00–19:00",c3:"Ismingiz",c4:"Telefon",c5:"Qo'ng'iroq buyurtma qilish",c6:"Rahmat! Bu demo forma — haqiqiy saytda ariza Telegram'ga tushadi."},
+ru:{n1:"Что мы строим",n2:"Процесс",n3:"Проекты",n4:"Контакты",h3:"этажей возведено",
+hp:["Строим дома бизнес-класса в Оше и Джалал-Абаде. Прокрутите вниз.","Котлован, фундамент, монолитный каркас — этаж за этажом.","Три башни, 16 этажей. Раньше срока.","Каждый фасад — натуральный камень и проверенные вручную швы."],
+i0:"О компании",i1:"Строительство и девелопмент",i2:"От фундамента до ключей: проект, стройка и продажи — в руках одной команды. Строим в Оше и Джалал-Абаде с 2014 года.",s1:"лет на рынке",s2:"сданных домов",s3:"семей получили ключи",s4:"сорванных сроков",demo:"Демо-сайт · компания и цифры условные",
+b0:"Услуги",b1:"Каждый кирпич — на своём месте. Прокрутите вниз.",words:["ЧТО МЫ","СТРОИМ"],
+v1:"Жильё",v2:"Монолитные дома в 9–16 этажей с подземным паркингом и двором без машин.",v3:"Коммерция",v4:"Офисные центры, торговые галереи и магазины на первых этажах.",v5:"Реконструкция",v6:"Усиление старых зданий, обновление фасадов и сейсмоусиление.",
+p0:"Проекты",p1:"Дома, которые мы построили",pa:"Ош · 2027",pb:"Ош · 2024",pc:"Джалал-Абад · 2023",pd:"Ош · 2022",
+r0:"Процесс",r1:"Четыре шага",r2:"Проект",r3:"Анализ участка, архитектура и расчёты.",r4:"Разрешения",r5:"Все документы и экспертиза.",r6:"Стройка",r7:"Ежемесячный фотоотчёт и технадзор.",r8:"Сдача",r9:"Ключи, гарантия и сервис.",
+c0:"Контакты",c1:"Давайте строить вместе",c2:"Ош, ул. Навои, 48 · +996 555 00 00 00 · 9:00–19:00",c3:"Ваше имя",c4:"Телефон",c5:"Заказать звонок",c6:"Спасибо! Это демо-форма — на реальном сайте заявка придёт в Telegram."}};
+let L='uz';
+const $=i=>document.getElementById(i);
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const seg=(p,a,b)=>cl((p-a)/(b-a));
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const eout=t=>1-Math.pow(1-t,3);
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const prog=sec=>{const r=sec.getBoundingClientRect();return cl(-r.top/(sec.offsetHeight-innerHeight))};
+const FONT='900 100px Archivo, system-ui, sans-serif';
+const fontW=ctx=>{ctx.font=FONT;try{ctx.fontStretch='ultra-expanded'}catch(e){}};
+
+/* ===== HERO: towers rise behind the name ===== */
+const TW=[
+ {poly:[[326,228],[400,203],[612,210],[615,556],[500,592],[480,590],[343,547]],top:203,bot:592,band:97,o:0},
+ {poly:[[643,213],[710,198],[922,203],[922,628],[790,662],[653,622]],top:198,bot:662,band:120,o:.05},
+ {poly:[[953,298],[1030,270],[1284,278],[1279,300],[1269,737],[1140,780],[960,724]],top:270,bot:780,band:125,o:.1}];
+const IW=1536,IH=864;
+const hc=$('hc'),hx=hc.getContext('2d'),imgs={};let loaded=0,hDirty=true;
+[['h2base','jpg'],['h2full','jpg'],['h2tow','webp']].forEach(([n,e])=>{const i=new Image();i.onload=()=>{loaded++;hDirty=true};i.src='img/'+n+'.'+e;imgs[n]=i});
+let K=1,OX=0,OY=0,HW=0,HH=0;
+const hfit=()=>{const r=Math.min(devicePixelRatio||1,2);HW=hc.clientWidth;HH=hc.clientHeight;if(!HW)return;hc.width=HW*r;hc.height=HH*r;hx.setTransform(r,0,0,r,0,0);K=Math.max(HW/IW,HH/IH);const fx=HW/HH<1?790:IW/2;OX=Math.min(0,Math.max(HW-IW*K,HW/2-fx*K));OY=(HH-IH*K)/2;hDirty=true};
+new ResizeObserver(hfit).observe(hc);
+const path=(c,pts)=>{c.beginPath();pts.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath()};
+const drawHero=p=>{
+  if(loaded<3)return;const F=imgs.h2full,TL=imgs.h2tow;
+  hx.save();hx.translate(OX,OY);hx.scale(K,K);hx.drawImage(imgs.h2base,0,0);
+  if(seg(p,.2,.66)<1)for(let y=270;y<726;y+=96)hx.drawImage(F,978,160,24,96,978,y,24,Math.min(96,726-y));
+  hx.restore();
+  /* the company name sits between the site and the towers */
+  const na=1-seg(p,.84,.92);
+  if(na>0){hx.save();fontW(hx);hx.textAlign='center';hx.textBaseline='alphabetic';const txt='AYLANA';const m=hx.measureText(txt).width;const fs=100*Math.min(HW*.9/m,HH*.36/72);hx.font=FONT.replace('100px',fs+'px');try{hx.fontStretch='ultra-expanded'}catch(e){}
+    const y=OY+K*560;hx.globalAlpha=na*ease(seg(p,0,.04)*.0+1);hx.fillStyle='#fff';hx.shadowColor='rgba(0,0,0,.18)';hx.shadowBlur=30;hx.fillText(txt,HW/2,Math.min(y,HH*.72));hx.restore()}
+  hx.save();hx.translate(OX,OY);hx.scale(K,K);
+  TW.forEach(t=>{const g=ease(seg(p,.08+t.o,.56+t.o));if(g<=0)return;const cut=t.bot-g*(t.bot-t.top),band=Math.min(t.band,g*(t.bot-t.top));
+    hx.save();path(hx,t.poly);hx.clip();hx.beginPath();hx.rect(0,cut+band,IW,IH);hx.clip();hx.drawImage(TL,0,0);hx.restore();
+    hx.save();path(hx,t.poly);hx.clip();hx.beginPath();hx.rect(0,cut,IW,band);hx.clip();hx.drawImage(TL,0,cut-t.top);hx.restore()});
+  hx.restore()};
+let hph=-1;
+const heroUI=p=>{const ph=p<.08?0:p<.5?1:p<.78?2:3;if(ph!==hph){hph=ph;$('hp').style.opacity=0;setTimeout(()=>{$('hp').textContent=T[L].hp[ph];$('hp').style.opacity=1},hph<0?0:250)}
+  $('hfl').textContent=String(Math.min(16,Math.floor(ease(seg(p,.08,.56))*16))).padStart(2,'0');
+  const push=ease(seg(p,0,.78)),dive=ease(seg(p,.8,.95));
+  $('cam').style.transform=`scale(${1.02+push*.06+dive*.6}) translateY(${-dive*4}%)`;$('cam').style.filter=dive>0?`blur(${dive*3}px)`:'';
+  const ff=seg(p,.86,.96);$('fac').style.opacity=ff;$('fac').style.transform=`scale(${1.15-ff*.15})`};
+
+/* ===== BRICKS: a dump truck tips a load that builds the words ===== */
+const bc=$('bc'),bx=bc.getContext('2d');let BW=0,BH=0,bricks=[],bDirty=true,brickW=12,brickH=5;
+const pal=['#b0532d','#a24a27','#bd6239','#9a4424','#c26b42','#a9502c'];
+let sd=3;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const layout=()=>{const r=Math.min(devicePixelRatio||1,2);BW=bc.clientWidth;BH=bc.clientHeight;if(!BW)return;bc.width=BW*r;bc.height=BH*r;bx.setTransform(r,0,0,r,0,0);
+  const words=T[L].words,mob=BW<700;
+  const oc=document.createElement('canvas'),ow=Math.round(BW),oh=Math.round(BH);oc.width=ow;oc.height=oh;const o=oc.getContext('2d');fontW(o);
+  const mw=Math.max(...words.map(w=>o.measureText(w).width));const fs=100*Math.min(BW*(mob?.9:.84)/mw,BH*.3/72);o.font=FONT.replace('100px',fs+'px');try{o.fontStretch='ultra-expanded'}catch(e){}
+  o.fillStyle='#000';o.textAlign='center';o.textBaseline='alphabetic';const lh=fs*.86,top=BH*.5-lh*(words.length/2)+lh*.82;
+  words.forEach((w,i)=>o.fillText(w,BW/2,top+i*lh));
+  const d=o.getImageData(0,0,ow,oh).data;
+  brickW=Math.max(7,Math.round(fs/9));brickH=Math.round(brickW*.42);const gap=Math.max(1,Math.round(brickW*.1));
+  bricks=[];sd=3;
+  for(let y=0,row=0;y<oh;y+=brickH+gap,row++){const off=row%2?(brickW+gap)/2:0;for(let x=-off;x<ow;x+=brickW+gap){const cxp=Math.round(x+brickW/2),cyp=Math.round(y+brickH/2);if(cxp<0||cxp>=ow)continue;let hit=0;for(const[dx,dy]of[[0,0],[-brickW/3,0],[brickW/3,0]]){const px=Math.round(cxp+dx),py=cyp+dy;if(px>=0&&px<ow&&d[(py*ow+px)*4+3]>128)hit++}if(hit>=2)bricks.push({x,y,w:brickW,h:brickH,c:pal[Math.floor(rnd()*pal.length)],r:(rnd()-.5)*6,j:rnd()})}}
+  bricks.sort((a,b)=>b.y-a.y||a.x-b.x);
+  const n=bricks.length;bricks.forEach((b,i)=>{b.s=.3+(i/n)*.5+b.j*.015});
+  bDirty=true};
+new ResizeObserver(layout).observe(bc);
+const truckAt=p=>{const mob=BW<700,sc=mob?.55:Math.min(1.1,BW/1300),drive=eout(seg(p,0,.16)),leave=ease(seg(p,.92,1));
+  return{x:-420*sc+drive*(BW*(mob?.06:.07)+420*sc)-leave*(BW*.5),y:BH-46*sc,sc,tilt:ease(seg(p,.16,.28))*(1-seg(p,.88,.93))}};
+const drawTruck=(t,p)=>{const c=bx;c.save();c.translate(t.x,t.y);c.scale(t.sc,t.sc);
+  /* shadow */c.fillStyle='rgba(40,30,20,.16)';c.beginPath();c.ellipse(170,30,200,10,0,0,7);c.fill();
+  /* chassis */c.fillStyle='#2b2a27';c.fillRect(10,-40,330,18);
+  /* bed, hinged at rear-bottom (x=10,y=-40) */c.save();c.translate(14,-40);c.rotate(-t.tilt*.72);
+  c.fillStyle='#d8a531';c.beginPath();c.moveTo(0,0);c.lineTo(230,0);c.lineTo(242,-92);c.lineTo(-6,-92);c.closePath();c.fill();
+  c.fillStyle='#c4931f';for(let i=1;i<5;i++)c.fillRect(i*46,-90,6,88);
+  c.fillStyle='#e9bb4c';c.fillRect(-6,-96,250,8);
+  /* load still in bed */const left=1-seg(p,.28,.86);if(left>0){c.save();c.beginPath();c.rect(-6,-140,250,140);c.clip();for(let i=0;i<Math.round(60*left);i++){const bxp=(i*37)%220,byp=-96-((i*13)%26)*left;c.fillStyle=pal[i%pal.length];c.fillRect(bxp,byp,26,11)}c.restore()}
+  c.restore();
+  /* cab */c.fillStyle='#e0ac35';c.beginPath();c.moveTo(262,-40);c.lineTo(262,-128);c.lineTo(318,-128);c.lineTo(352,-80);c.lineTo(356,-40);c.closePath();c.fill();
+  c.fillStyle='#2f3a40';c.beginPath();c.moveTo(276,-116);c.lineTo(314,-116);c.lineTo(338,-84);c.lineTo(276,-84);c.closePath();c.fill();
+  c.fillStyle='#bf8f22';c.fillRect(262,-48,96,8);
+  /* wheels */for(const wx of[64,118,306]){c.fillStyle='#1e1d1b';c.beginPath();c.arc(wx,-14,28,0,7);c.fill();c.fillStyle='#8d8a83';c.beginPath();c.arc(wx,-14,11,0,7);c.fill()}
+  c.restore()};
+const drawBricks=p=>{bx.clearRect(0,0,BW,BH);
+  bx.fillStyle='rgba(60,45,30,.12)';bx.fillRect(0,BH-18,BW,18);
+  const t=truckAt(p),mouth={x:t.x+10*t.sc,y:t.y-60*t.sc};
+  for(const b of bricks){const k=cl((p-b.s)/.07);if(k<=0)continue;let x=b.x,y=b.y,rot=0;
+    if(k<1){const e=eout(k),sx=mouth.x+(b.j-.5)*30,sy=mouth.y;x=sx+(b.x-sx)*e;y=sy+(b.y-sy)*e-Math.sin(k*Math.PI)*BH*.22;rot=b.r*(1-e)}
+    bx.save();bx.translate(x+b.w/2,y+b.h/2);if(rot)bx.rotate(rot);bx.fillStyle=b.c;bx.fillRect(-b.w/2,-b.h/2,b.w,b.h);bx.fillStyle='rgba(255,255,255,.14)';bx.fillRect(-b.w/2,-b.h/2,b.w,Math.max(1,b.h*.25));bx.restore()}
+  drawTruck(t,p);
+  $('bcap').style.opacity=p<.88?1:0};
+
+/* ===== leaf shadows ===== */
+{let s='',r=9;const rr=()=>(r=(r*16807)%2147483647)/2147483647;
+ for(let b=0;b<5;b++){const x0=900+rr()*500,y0=-40,ang=Math.PI*(.55+rr()*.35);let x=x0,y=y0;s+=`<path d="M${x0} ${y0}`;const pts=[];for(let i=0;i<9;i++){x+=Math.cos(ang+Math.sin(i*.7)*.3)*70;y+=Math.sin(ang+Math.sin(i*.7)*.3)*70;pts.push([x,y]);s+=` L${x.toFixed(0)} ${y.toFixed(0)}`}s+=`" stroke="#000" stroke-width="7" fill="none"/>`;
+  for(const[px,py]of pts)for(let l=0;l<3;l++){const a=rr()*360,len=40+rr()*45;s+=`<ellipse cx="${(px+Math.cos(a)*len*.6).toFixed(0)}" cy="${(py+Math.sin(a)*len*.6).toFixed(0)}" rx="${(len*.5).toFixed(0)}" ry="${(len*.2).toFixed(0)}" transform="rotate(${a.toFixed(0)} ${(px+Math.cos(a)*len*.6).toFixed(0)} ${(py+Math.sin(a)*len*.6).toFixed(0)})"/>`}}
+ $('leaves').innerHTML=s}
+
+/* ===== loop ===== */
+let HP=0,BP=0;
+const loop=()=>{const ht=prog($('top')),bt=prog($('build'));
+  const nh=RM.matches?ht:HP+(ht-HP)*.1,nb=RM.matches?bt:BP+(bt-BP)*.1;
+  if(Math.abs(nh-HP)>.0002||hDirty){HP=Math.abs(ht-nh)<.0003?ht:nh;drawHero(HP);heroUI(HP);hDirty=false}
+  if(Math.abs(nb-BP)>.0002||bDirty){BP=Math.abs(bt-nb)<.0003?bt:nb;drawBricks(BP);bDirty=false}
+  requestAnimationFrame(loop)};
+
+/* form */
+$('lf').addEventListener('submit',e=>{e.preventDefault();if(!$('fn').value.trim()){$('fn').focus();return}if($('fph').value.replace(/\D/g,'').length<9){$('fph').focus();return}$('ok').style.display='block';$('lf').reset()});
+
+const setLang=l=>{L=l;document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>{const v=T[l][e.dataset.t];if(typeof v==='string')e.textContent=v});$('l-uz').classList.toggle('on',l==='uz');$('l-ru').classList.toggle('on',l==='ru');hph=-1;hDirty=true;layout();try{localStorage.setItem('lang',l)}catch(e){}};
+$('l-uz').onclick=()=>setLang('uz');$('l-ru').onclick=()=>setLang('ru');
+let sv='uz';try{sv=localStorage.getItem('lang')||'uz'}catch(e){}
+(document.fonts?document.fonts.load(FONT):Promise.resolve()).finally(()=>{setLang(sv==='ru'?'ru':'uz');hfit();requestAnimationFrame(loop)});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
